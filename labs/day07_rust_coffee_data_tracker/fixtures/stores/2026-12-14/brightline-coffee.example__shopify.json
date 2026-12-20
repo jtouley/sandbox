@@ -1,0 +1,156 @@
+{
+ "products": [
+  {
+   "id": 101,
+   "title": "Ethiopia Guji Natural",
+   "handle": "ethiopia-guji-natural",
+   "body_html": "<p>Origin: Ethiopia</p><p>Grown in Guji at 1900-2200 masl. Tasting notes: blueberry, jasmine, cocoa.</p>",
+   "vendor": "Brightline",
+   "product_type": "Coffee",
+   "tags": [
+    "single origin",
+    "natural"
+   ],
+   "published_at": "2026-11-01T09:00:00-05:00",
+   "images": [
+    {
+     "src": "https://cdn.example/101.jpg"
+    }
+   ],
+   "variants": [
+    {
+     "id": 1010,
+     "title": "12 oz",
+     "option1": "12 oz",
+     "price": "20.00",
+     "available": true,
+     "grams": 0
+    },
+    {
+     "id": 1011,
+     "title": "2 lb",
+     "option1": "2 lb",
+     "price": "48.00",
+     "available": true,
+     "grams": 0
+    }
+   ]
+  },
+  {
+   "id": 102,
+   "title": "Colombia Huila Washed",
+   "handle": "colombia-huila-washed",
+   "body_html": "<p>Process: Washed. Caturra and Castillo. Notes: caramel, red apple.</p>",
+   "vendor": "Brightline",
+   "product_type": "Coffee",
+   "tags": [
+    "single origin"
+   ],
+   "published_at": "2026-11-01T09:00:00-05:00",
+   "images": [
+    {
+     "src": "https://cdn.example/102.jpg"
+    }
+   ],
+   "variants": [
+    {
+     "id": 1020,
+     "title": "12 oz",
+     "option1": "12 oz",
+     "price": "17.50",
+     "available": true,
+     "grams": 0
+    }
+   ]
+  },
+  {
+   "id": 103,
+   "title": "Morning Blend",
+   "handle": "morning-blend",
+   "body_html": "<p>Our house blend. Medium roast.</p>",
+   "vendor": "Brightline",
+   "product_type": "Coffee",
+   "tags": [
+    "blend"
+   ],
+   "published_at": "2026-11-01T09:00:00-05:00",
+   "images": [
+    {
+     "src": "https://cdn.example/103.jpg"
+    }
+   ],
+   "variants": [
+    {
+     "id": 1030,
+     "title": "12 oz",
+     "option1": "12 oz",
+     "price": "15.00",
+     "available": true,
+     "grams": 0
+    },
+    {
+     "id": 1031,
+     "title": "5 lb",
+     "option1": "5 lb",
+     "price": "70.00",
+     "available": true,
+     "grams": 0
+    }
+   ]
+  },
+  {
+   "id": 104,
+   "title": "Brightline Mug",
+   "handle": "brightline-mug",
+   "body_html": "<p>Ceramic mug, 12 oz.</p>",
+   "vendor": "Brightline",
+   "product_type": "Merch",
+   "tags": [
+    "merch"
+   ],
+   "published_at": "2026-11-01T09:00:00-05:00",
+   "images": [
+    {
+     "src": "https://cdn.example/104.jpg"
+    }
+   ],
+   "variants": [
+    {
+     "id": 1040,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "price": "22.00",
+     "available": true,
+     "grams": 0
+    }
+   ]
+  },
+  {
+   "id": 106,
+   "title": "Decaf Peru Swiss Water",
+   "handle": "decaf-peru-swiss-water",
+   "body_html": "<p>Swiss Water Process decaf from Cajamarca, Peru.</p>",
+   "vendor": "Brightline",
+   "product_type": "Coffee",
+   "tags": [
+    "decaf"
+   ],
+   "published_at": "2026-11-01T09:00:00-05:00",
+   "images": [
+    {
+     "src": "https://cdn.example/106.jpg"
+    }
+   ],
+   "variants": [
+    {
+     "id": 1060,
+     "title": "12 oz",
+     "option1": "12 oz",
+     "price": "18.00",
+     "available": true,
+     "grams": 0
+    }
+   ]
+  }
+ ]
+}

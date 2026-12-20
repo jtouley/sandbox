@@ -1,0 +1,23 @@
+[package]
+name = "coffee-cli"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "coffee"
+path = "src/main.rs"
+
+[dependencies]
+coffee-core = { path = "../coffee-core" }
+coffee-crawl = { path = "../coffee-crawl" }
+coffee-lake = { path = "../coffee-lake" }
+csv = "1"
+sha2.workspace = true
+hex.workspace = true
+clap = { version = "4", features = ["derive"] }
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+anyhow = "1"
