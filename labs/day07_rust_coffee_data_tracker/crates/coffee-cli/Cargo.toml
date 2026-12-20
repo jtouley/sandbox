@@ -11,6 +11,7 @@ path = "src/main.rs"
 
 [dependencies]
 coffee-core = { path = "../coffee-core" }
+coffee-crawl = { path = "../coffee-crawl" }
 clap = { version = "4", features = ["derive"] }
 serde.workspace = true
 serde_json.workspace = true

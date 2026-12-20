@@ -3,8 +3,9 @@
 
 use anyhow::{Context, Result};
 use coffee_core::bag_weight::{self, Option_, Product, Settings};
-use coffee_core::models::{CatalogItem, Platform, Variant};
+use coffee_core::models::{CatalogItem, Platform, Roaster, Variant};
 use coffee_core::{classify, extract};
+use coffee_crawl::{shopify, woocommerce};
 use serde_json::{json, Value};
 use std::io::{BufRead, Write};
 use std::time::Instant;
@@ -14,6 +15,8 @@ pub enum Kind {
     Classify,
     Extract,
     Bag,
+    Shopify,
+    Woo,
 }
 
 fn strings(v: &Value) -> Vec<String> {
@@ -54,8 +57,45 @@ pub fn item_of(v: &Value) -> CatalogItem {
     .normalized()
 }
 
+fn parity_roaster() -> Roaster {
+    Roaster {
+        roaster_id: "parity.example".into(),
+        name: "Parity".into(),
+        host: "www.parity.example".into(),
+        platform: String::new(),
+        city: String::new(),
+        state: String::new(),
+    }
+}
+
+/// An item as the bench compares it: the snapshot's fields, plus the body text the snapshot leaves out.
+fn dumped(item: CatalogItem) -> Value {
+    let body = item.body_text.clone();
+    let mut v = serde_json::to_value(item).expect("an item serialises");
+    v["body_text"] = Value::String(body);
+    v
+}
+
 fn answer(kind: Kind, v: &Value) -> Value {
     match kind {
+        Kind::Shopify => match shopify::parse_product(&v["product"], &parity_roaster(), v["currency"].as_str()) {
+            Ok(item) => dumped(item),
+            Err(_) => json!({"error": true}),
+        },
+        Kind::Woo => {
+            let mut info = woocommerce::VariationInfo::default();
+            for (k, p) in v["prices"].as_object().into_iter().flatten() {
+                info.prices.insert(k.clone(), p.as_f64());
+            }
+            for (k, s) in v["stock"].as_object().into_iter().flatten() {
+                info.stock.insert(k.clone(), s.as_bool());
+            }
+            info.gone = strings(&v["gone"]).into_iter().collect();
+            match woocommerce::parse_product(&v["product"], &parity_roaster(), &info) {
+                Ok(item) => dumped(item),
+                Err(_) => json!({"error": true}),
+            }
+        }
         Kind::Classify => {
             let item = item_of(v);
             let d = classify::decision(&item);

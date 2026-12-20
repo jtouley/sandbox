@@ -1,0 +1,17 @@
+[package]
+name = "coffee-crawl"
+version = "0.1.0"
+edition = "2021"
+description = "The polite crawler: robots.txt, refusals, pacing that only slows, and the Shopify and WooCommerce adapters"
+publish = false
+
+[dependencies]
+coffee-core = { path = "../coffee-core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+thiserror = { workspace = true }
+# HTTP/1.1 over rustls, blocking: no async runtime for a crawler that sends one request at a time per platform.
+ureq = { version = "2.12", default-features = false, features = ["tls", "native-certs"] }
+httpdate = "1"
+percent-encoding = "2"

@@ -27,7 +27,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
-KINDS = ("classify", "extract", "bag")
+KINDS = ("classify", "extract", "bag", "shopify", "woo")
+ADAPTERS = ("shopify", "woo")
 
 # --- synthetic products ---------------------------------------------------------------------------
 
@@ -297,6 +298,128 @@ def synthetic(n: int, seed: int) -> list[dict]:  # noqa: PLR0912 (one branch per
     return out
 
 
+def _html(rnd: random.Random, text: str) -> str:
+    """A store's HTML for some text: paragraphs, line breaks, entities and the odd script."""
+    lines = [x.replace("&", "&amp;") for x in text.split("\n") if x]
+    sep = rnd.choice(["</p><p>", "<br>", "<br/>\n", "\n"])
+    html = "<p>" + sep.join(lines) + "</p>" if lines else rnd.choice(["", None])
+    if html and rnd.random() < 0.1:
+        html += "<script>var x = '<p>no</p>';</script><style>p{}</style>&nbsp;&#8211; done"
+    return html
+
+
+def _shopify(rnd: random.Random, d: dict, i: int) -> dict:
+    variants = []
+    for j, (otitle, price, stored) in enumerate(d["options"]):
+        style = rnd.random()
+        shown = (
+            None
+            if price is None
+            else (f"{price:.2f}" if style < 0.6 else price if style < 0.8 else f"${price:,.2f}")
+        )
+        v = {"id": i * 100 + j, "title": otitle or "Default Title", "price": shown}
+        if rnd.random() < 0.6:
+            v["option1"] = otitle
+        if rnd.random() < 0.3:
+            v["option2"] = rnd.choice(["Whole Bean", "Ground", None, ""])
+        v["grams"] = stored if stored is not None else rnd.choice([0, 0, 15, 30000])
+        v["available"] = rnd.choice([True, False, True])
+        variants.append(v)
+    p = {
+        "id": 7_000_000_000 + i,
+        "title": rnd.choice([d["title"], f"  {d['title']} ", d["title"] + "<br>"]),
+        "body_html": _html(rnd, d["body"]),
+        "vendor": rnd.choice(["Roaster", "", None]),
+        "product_type": d["product_type"],
+        "variants": variants,
+    }
+    if rnd.random() < 0.9:
+        p["handle"] = d["handle"]
+    tags = d["tags"]
+    p["tags"] = ", ".join(tags) if rnd.random() < 0.5 else tags
+    p["published_at"] = rnd.choice(
+        [
+            "2026-01-02T03:04:05-05:00",
+            "2025-11-30T23:59:59.123456+00:00",
+            "2026-03-01T10:00:00",
+            "not a date",
+            None,
+            "",
+        ]
+    )
+    p["images"] = rnd.choice([[], [{"src": f"https://cdn.example/{i}.jpg"}], [{"alt": "x"}]])
+    return {
+        "id": d["id"],
+        "title": d["title"],
+        "product": p,
+        "currency": rnd.choice(["USD", "CAD", None]),
+    }
+
+
+def _woo(rnd: random.Random, d: dict, i: int) -> dict:
+    minor = rnd.choice([2, 2, 2, 0])
+    cur = rnd.choice(["USD", "USD", "ZAR", ""])
+
+    def prices(amount: float | None) -> dict:
+        raw = "" if amount is None else str(round(amount * 10**minor))
+        return {"price": raw, "currency_minor_unit": minor, "currency_code": cur}
+
+    p = {
+        "id": 500 + i,
+        "name": d["title"].replace("&", "&amp;") if rnd.random() < 0.5 else d["title"],
+        "type": rnd.choice(["simple", "variable", ""]),
+        "is_in_stock": rnd.choice([True, False]),
+        "tags": [{"name": t} for t in d["tags"]],
+        "categories": [{"name": rnd.choice(["Coffee", "Merch", "Single Origin"])}],
+        "short_description": _html(rnd, d["body"].split("\n")[0] if d["body"] else ""),
+        "description": _html(rnd, d["body"]),
+        "images": rnd.choice([[], [{"src": f"https://cdn.example/w{i}.jpg"}]]),
+    }
+    if rnd.random() < 0.8:
+        p["slug"] = d["handle"]
+    if rnd.random() < 0.7:
+        p["permalink"] = f"https://store.example/product/{d['handle']}/"
+    variation_prices, stock, gone = {}, {}, []
+    opts = d["options"]
+    if len(opts) > 1:
+        slugs = {o[0]: "-".join(str(o[0]).lower().split()) for o in opts}
+        p["attributes"] = [
+            {"name": "Size", "terms": [{"slug": slugs[o[0]], "name": o[0]} for o in opts if o[0]]}
+        ]
+        p["variations"] = [
+            {"id": 900 + i * 10 + j, "attributes": [{"name": "size", "value": slugs[o[0]] or None}]}
+            for j, o in enumerate(opts)
+        ]
+        lo = min((o[1] for o in opts if o[1] is not None), default=None)
+        p["prices"] = prices(lo)
+        for j, o in enumerate(opts):
+            vid = str(900 + i * 10 + j)
+            r = rnd.random()
+            if r < 0.1:
+                gone.append(vid)
+            elif r < 0.9:
+                variation_prices[vid] = o[1]
+                if rnd.random() < 0.5:
+                    stock[vid] = rnd.choice([True, False])
+    else:
+        p["prices"] = prices(opts[0][1])
+    return {
+        "id": d["id"],
+        "title": d["title"],
+        "product": p,
+        "prices": variation_prices,
+        "stock": stock,
+        "gone": gone,
+    }
+
+
+def adapter_inputs(items: list[dict], kind: str, seed: int) -> list[dict]:
+    """Store payloads built from the synthetic products, in each platform's own shape."""
+    rnd = random.Random(seed + (1 if kind == "shopify" else 2))
+    make = _shopify if kind == "shopify" else _woo
+    return [make(rnd, d, i) for i, d in enumerate(items)]
+
+
 def fixture_inputs(repo: Path) -> dict[str, list[dict]]:
     """The original's labelled train and validation inputs (not its test sets), read in place.
 
@@ -340,7 +463,13 @@ def fixture_inputs(repo: Path) -> dict[str, list[dict]]:
 def python_answers(kind: str, inputs: list[dict], repeat: int) -> tuple[list, float]:
     # Imported here: the original repo is put on sys.path from --repo at run time.
     from coffeedata import bag_weight, classify, extract  # noqa: PLC0415
-    from coffeedata.models import CatalogItem, Variant  # noqa: PLC0415
+    from coffeedata.adapters import shopify, woocommerce  # noqa: PLC0415
+    from coffeedata.models import CatalogItem, Roaster, Variant  # noqa: PLC0415
+
+    roaster = Roaster(roaster_id="parity.example", name="Parity", host="www.parity.example")
+
+    def dumped(it: CatalogItem) -> dict:
+        return {**it.model_dump(mode="json"), "body_text": it.body_text}
 
     def item(d: dict) -> CatalogItem:
         return CatalogItem(
@@ -358,7 +487,21 @@ def python_answers(kind: str, inputs: list[dict], repeat: int) -> tuple[list, fl
             body_text=d.get("body") or "",
         )
 
+    def adapter_answer(d: dict) -> dict:
+        try:
+            if kind == "shopify":
+                return dumped(shopify.parse_product(d["product"], roaster, d["currency"]))
+            return dumped(
+                woocommerce.parse_product(
+                    d["product"], roaster, d["prices"], d["stock"], set(d["gone"])
+                )
+            )
+        except Exception:  # an exception is an answer too: a fetch that fails on this payload
+            return {"error": True}
+
     def answer(d: dict):
+        if kind in ADAPTERS:
+            return adapter_answer(d)
         try:
             if kind == "classify":
                 it = item(d)
@@ -481,12 +624,15 @@ def main() -> None:
         worker(a.worker, a.inputs, a.out, a.repeat)
         return
     OUT.mkdir(exist_ok=True)
-    sets = {"synthetic": {k: synthetic(a.n, a.seed) for k in KINDS}}
+    items = synthetic(a.n, a.seed)
+    sets = {"synthetic": {k: items for k in KINDS if k not in ADAPTERS}}
+    for k in ADAPTERS:
+        sets["synthetic"][k] = adapter_inputs(items, k, a.seed)
     if a.fixtures:
         sets["fixtures"] = fixture_inputs(a.repo)
     report: dict = {"n_synthetic": a.n, "seed": a.seed, "repeat": a.repeat, "results": []}
     for set_name, by_kind in sets.items():
-        for kind in KINDS:
+        for kind in by_kind:
             inputs = by_kind[kind]
             inp = OUT / f"{set_name}_{kind}.in.jsonl"
             inp.write_text("".join(json.dumps(d) + "\n" for d in inputs))
