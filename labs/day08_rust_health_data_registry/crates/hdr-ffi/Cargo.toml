@@ -1,0 +1,16 @@
+[package]
+name = "hdr-ffi"
+description = "A C ABI over the read path, JSON in and out, for the Go MCP server (cgo)"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+bench = false
+
+[dependencies]
+serde_json = { workspace = true }
+hdr-registry = { path = "../hdr-registry" }
+hdr-query = { path = "../hdr-query" }
