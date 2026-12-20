@@ -1,0 +1,40 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/hdr-stats",
+    "crates/hdr-sqlguard",
+    "crates/hdr-registry",
+    "crates/hdr-store",
+    "crates/hdr-query",
+    "crates/hdr-cli",
+    "crates/hdr-ffi",
+]
+
+[workspace.package]
+edition = "2021"
+version = "0.1.0"
+license = "Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+serde_yaml = "0.9"
+sqlparser = { version = "0.64", features = ["visitor"] }
+libm = "0.2"
+regex = { version = "1", default-features = false, features = ["std", "unicode-perl"] }
+sha2 = "0.10"
+clap = { version = "4", features = ["derive"] }
+arrow-array = "60"
+arrow-schema = "60"
+parquet = { version = "60", default-features = false, features = ["arrow", "snap"] }
+proptest = { version = "1", default-features = false, features = ["std"] }
+criterion = { version = "0.5", default-features = false }
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true
+
+[profile.bench]
+debug = false

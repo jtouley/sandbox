@@ -1,0 +1,5 @@
+/target/
+/lake/
+/lake-*/
+/go/hdr-mcp
+/go/bin/

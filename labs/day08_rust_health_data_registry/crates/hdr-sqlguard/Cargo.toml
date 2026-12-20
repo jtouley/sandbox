@@ -1,0 +1,23 @@
+[package]
+name = "hdr-sqlguard"
+description = "Read-only SQL guard over catalogued tables: a port of sql_guard.py's static checks onto sqlparser-rs."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+bench = false
+
+[dependencies]
+sqlparser.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+proptest.workspace = true
+criterion.workspace = true
+
+[[bench]]
+name = "guard"
+harness = false

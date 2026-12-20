@@ -1,0 +1,1547 @@
+[
+ {
+  "test": "test_guard_badLimit_refused",
+  "sql": "SELECT state FROM deaths LIMIT 10 PERCENT",
+  "accepted": false,
+  "code": "bad_limit",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_badLimit_refused",
+  "sql": "SELECT state FROM deaths LIMIT 1 + 1",
+  "accepted": false,
+  "code": "bad_limit",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_badLimit_refused",
+  "sql": "SELECT state FROM deaths LIMIT (SELECT 1)",
+  "accepted": false,
+  "code": "bad_limit",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_badLimit_refused",
+  "sql": "SELECT state FROM deaths LIMIT 5 OFFSET 1 + 1",
+  "accepted": false,
+  "code": "bad_limit",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_badLimit_refused",
+  "sql": "SELECT state FROM deaths FETCH FIRST 5 ROWS ONLY",
+  "accepted": false,
+  "code": "bad_limit",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_badLimit_refused",
+  "sql": "SELECT state FROM deaths LIMIT -1",
+  "accepted": false,
+  "code": "bad_limit",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_badLimit_refused",
+  "sql": "SELECT state FROM deaths LIMIT 'a'",
+  "accepted": false,
+  "code": "bad_limit",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT * FROM read_csv('/etc/passwd')",
+  "accepted": false,
+  "code": "table_function",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT * FROM read_csv_auto('/etc/passwd')",
+  "accepted": false,
+  "code": "table_function",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT * FROM read_parquet('https://example.com/x.parquet')",
+  "accepted": false,
+  "code": "table_function",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT * FROM read_json('x.json')",
+  "accepted": false,
+  "code": "table_function",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT * FROM read_json_auto('x.json')",
+  "accepted": false,
+  "code": "table_function",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT * FROM read_text('/etc/passwd')",
+  "accepted": false,
+  "code": "table_function",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT * FROM read_blob('/etc/passwd')",
+  "accepted": false,
+  "code": "table_function",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT * FROM glob('/*')",
+  "accepted": false,
+  "code": "table_function",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT * FROM query('SELECT 1')",
+  "accepted": false,
+  "code": "table_function",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT * FROM query_table('deaths')",
+  "accepted": false,
+  "code": "table_function",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT * FROM sqlite_scan('x.db', 't')",
+  "accepted": false,
+  "code": "table_function",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT * FROM parquet_scan('x')",
+  "accepted": false,
+  "code": "table_function",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT * FROM duckdb_settings()",
+  "accepted": false,
+  "code": "table_function",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT * FROM range(10)",
+  "accepted": false,
+  "code": "table_function",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT * FROM generate_series(1, 10)",
+  "accepted": false,
+  "code": "table_function",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT * FROM unnest([1, 2])",
+  "accepted": false,
+  "code": "forbidden_function",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT read_text('/etc/passwd')",
+  "accepted": false,
+  "code": "forbidden_function",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT content FROM deaths, read_text('/etc/passwd')",
+  "accepted": false,
+  "code": "table_function",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT getenv('HOME')",
+  "accepted": false,
+  "code": "forbidden_function",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT getvariable('x')",
+  "accepted": false,
+  "code": "forbidden_function",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT current_setting('threads')",
+  "accepted": false,
+  "code": "forbidden_function",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT version()",
+  "accepted": false,
+  "code": "forbidden_function",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT list_transform([1], x -> x + 1)",
+  "accepted": false,
+  "code": "forbidden_function",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT COLUMNS('.*') FROM deaths",
+  "accepted": false,
+  "code": "forbidden_function",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT state FROM deaths WHERE state IN (SELECT * FROM read_csv('x'))",
+  "accepted": false,
+  "code": "table_function",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "WITH c AS (SELECT * FROM read_parquet('x')) SELECT * FROM c",
+  "accepted": false,
+  "code": "table_function",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT main.read_text('x')",
+  "accepted": false,
+  "code": "forbidden_construct",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT json_extract('{}', '$.a')",
+  "accepted": false,
+  "code": "forbidden_function",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT $1",
+  "accepted": false,
+  "code": "parameter",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT ?",
+  "accepted": false,
+  "code": "parameter",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT * FROM (VALUES (1)) v(a)",
+  "accepted": false,
+  "code": "forbidden_construct",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT * FROM deaths TABLESAMPLE 10%",
+  "accepted": false,
+  "code": "forbidden_construct",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT * FROM deaths USING SAMPLE 10",
+  "accepted": false,
+  "code": "forbidden_construct",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT * FROM deaths, LATERAL (SELECT 1)",
+  "accepted": false,
+  "code": "forbidden_construct",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT * FROM deaths PIVOT (sum(deaths) FOR cause IN ('a'))",
+  "accepted": false,
+  "code": "forbidden_construct",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_fileOrForbiddenFunction_refused",
+  "sql": "SELECT * FROM deaths AT (VERSION => 1)",
+  "accepted": false,
+  "code": "forbidden_construct",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_functionNameAsName_refused",
+  "sql": "SELECT * FROM deaths read_csv('x')",
+  "accepted": false,
+  "code": "forbidden_construct",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_functionNameAsName_refused",
+  "sql": "SELECT * FROM deaths AS sniff_csv",
+  "accepted": false,
+  "code": "forbidden_construct",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_functionNameAsName_refused",
+  "sql": "SELECT state AS read_parquet FROM deaths",
+  "accepted": false,
+  "code": "forbidden_construct",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_functionNameAsName_refused",
+  "sql": "SELECT state getenv FROM deaths",
+  "accepted": false,
+  "code": "forbidden_construct",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_functionNameAsName_refused",
+  "sql": "SELECT * FROM deaths AS d(current_setting)",
+  "accepted": false,
+  "code": "forbidden_construct",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_functionNameAsName_refused",
+  "sql": "WITH query AS (SELECT state FROM deaths) SELECT state FROM query",
+  "accepted": false,
+  "code": "forbidden_construct",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_functionNameAsName_refused",
+  "sql": "SELECT state AS Read_CSV FROM deaths",
+  "accepted": false,
+  "code": "forbidden_construct",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_functionNameAsName_refused",
+  "sql": "SELECT state AS duckdb_whatever FROM deaths",
+  "accepted": false,
+  "code": "forbidden_construct",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_functionNameAsName_refused",
+  "sql": "SELECT state AS pragma_x FROM deaths",
+  "accepted": false,
+  "code": "forbidden_construct",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_functionNameAsName_refused",
+  "sql": "SELECT state AS ducklake_snapshots FROM deaths",
+  "accepted": false,
+  "code": "forbidden_construct",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_functionNameAsName_refused",
+  "sql": "SELECT state AS repeat_row FROM deaths",
+  "accepted": false,
+  "code": "forbidden_construct",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_functionNameAsName_refused",
+  "sql": "SELECT state AS read_single_csv_file FROM deaths",
+  "accepted": false,
+  "code": "forbidden_construct",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_functionNameAsName_refused",
+  "sql": "SELECT * FROM deaths st_readosm('x')",
+  "accepted": false,
+  "code": "forbidden_construct",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_functionNameAsName_refused",
+  "sql": "SELECT state AS http_head FROM deaths",
+  "accepted": false,
+  "code": "forbidden_construct",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_functionNameAsName_refused",
+  "sql": "SELECT rank() OVER read_csv AS r FROM deaths WINDOW read_csv AS (ORDER BY year)",
+  "accepted": false,
+  "code": "forbidden_construct",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_functionNameAsName_refused",
+  "sql": "SELECT rank() OVER (read_csv) AS r FROM deaths WINDOW read_csv AS (ORDER BY year)",
+  "accepted": false,
+  "code": "forbidden_construct",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_limit_injectedOrClamped",
+  "sql": "SELECT state FROM deaths",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_limit_injectedOrClamped",
+  "sql": "SELECT state FROM deaths LIMIT 10",
+  "accepted": true,
+  "code": null,
+  "limit": 10,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_limit_injectedOrClamped",
+  "sql": "SELECT state FROM deaths LIMIT 100000",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_limit_injectedOrClamped",
+  "sql": "SELECT state FROM deaths UNION SELECT state FROM pop",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths",
+   "pop"
+  ]
+ },
+ {
+  "test": "test_guard_limit_injectedOrClamped",
+  "sql": "SELECT state FROM deaths UNION SELECT state FROM pop LIMIT 7",
+  "accepted": true,
+  "code": null,
+  "limit": 7,
+  "tables": [
+   "deaths",
+   "pop"
+  ]
+ },
+ {
+  "test": "test_guard_malformed_refused",
+  "sql": "",
+  "accepted": false,
+  "code": "empty",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_malformed_refused",
+  "sql": "   \n ",
+  "accepted": false,
+  "code": "empty",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_malformed_refused",
+  "sql": "-- just a comment",
+  "accepted": false,
+  "code": "empty",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_malformed_refused",
+  "sql": "SELECT 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 ",
+  "accepted": false,
+  "code": "too_long",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_malformed_refused",
+  "sql": "SELEC state FROM deaths",
+  "accepted": false,
+  "code": "parse_error",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_malformed_refused",
+  "sql": "SELECT (",
+  "accepted": false,
+  "code": "parse_error",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_malformed_refused",
+  "sql": "SELECT 1; SELECT 2",
+  "accepted": false,
+  "code": "multiple_statements",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_malformed_refused",
+  "sql": "SELECT * FROM deaths; DROP TABLE deaths",
+  "accepted": false,
+  "code": "multiple_statements",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "DROP TABLE deaths",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "DELETE FROM deaths",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "UPDATE deaths SET deaths = 0",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "INSERT INTO deaths VALUES ('x', 1, 'c', 1)",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "CREATE TABLE t AS SELECT 1",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "CREATE VIEW v AS SELECT 1",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "CREATE SECRET s (TYPE s3, KEY_ID 'a', SECRET 'b')",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "ALTER TABLE deaths ADD COLUMN x INT",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "TRUNCATE deaths",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "PRAGMA database_list",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "SET enable_external_access = true",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "RESET lock_configuration",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "ATTACH 'x.db' AS x",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "DETACH x",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "COPY deaths TO 'out.csv'",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "COPY (SELECT 1) TO 'out.parquet'",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "EXPORT DATABASE 'dir'",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "IMPORT DATABASE 'dir'",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "INSTALL httpfs",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "LOAD httpfs",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "FORCE INSTALL httpfs",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "CALL pragma_version()",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "DESCRIBE deaths",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "SUMMARIZE deaths",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "SHOW TABLES",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "EXPLAIN SELECT 1",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "USE memory",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "CHECKPOINT",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "VACUUM",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "BEGIN TRANSACTION",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "PIVOT deaths ON cause USING sum(deaths)",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "WITH x AS (SELECT 1) DELETE FROM deaths",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "(SELECT 1)",
+  "accepted": false,
+  "code": "not_select",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_notASelect_refused",
+  "sql": "SELECT 1 INTO t",
+  "accepted": false,
+  "code": "parse_error",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_ordinaryAlias_accepted",
+  "sql": "SELECT state AS rate, deaths AS total FROM deaths",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_ordinaryAlias_accepted",
+  "sql": "SELECT state AS reader, deaths AS scan_count FROM deaths",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_ordinaryAlias_accepted",
+  "sql": "SELECT state AS my_read_x, deaths AS scanned FROM deaths",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_ordinaryAlias_accepted",
+  "sql": "SELECT year AS year_of_death, count(*) AS count FROM deaths GROUP BY 1",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_ordinaryAlias_accepted",
+  "sql": "SELECT deaths - deaths AS range, state AS summary, year AS version FROM deaths",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_ordinaryAlias_accepted",
+  "sql": "SELECT state AS repeat, year AS checkpoint, deaths AS histogram FROM deaths",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_ordinaryAlias_accepted",
+  "sql": "SELECT state AS show, year AS platform, deaths AS functions FROM deaths",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_ordinaryAlias_accepted",
+  "sql": "SELECT state AS care_setting, year AS ct_scan, deaths AS pet_scan FROM deaths",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_ordinaryAlias_accepted",
+  "sql": "SELECT state AS delta_deaths, year AS http_status, deaths AS read_count FROM deaths",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_ordinaryAlias_accepted",
+  "sql": "WITH summary AS (SELECT state, sum(deaths) AS n FROM deaths GROUP BY 1) SELECT * FROM summary",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_quotedFunctionName_isAnOrdinaryName",
+  "sql": "SELECT * FROM deaths \"read_csv\"(\"x\")",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_quotedFunctionName_isAnOrdinaryName",
+  "sql": "SELECT state AS \"glob\" FROM deaths",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_quotedFunctionName_isAnOrdinaryName",
+  "sql": "WITH \"query\" AS (SELECT state FROM deaths) SELECT state FROM \"query\"",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_quotedFunctionName_isAnOrdinaryName",
+  "sql": "SELECT * FROM deaths AS d(\"current_setting\", b, c, e)",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_quotedFunctionName_isAnOrdinaryName",
+  "sql": "SELECT \"range\".state FROM deaths AS \"range\"",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_quotedFunctionName_isAnOrdinaryName",
+  "sql": "SELECT rank() OVER \"glob\" AS r FROM deaths WINDOW \"glob\" AS (ORDER BY year)",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_readOnlySelect_accepted",
+  "sql": "SELECT state, sum(deaths) AS total FROM deaths GROUP BY state ORDER BY total DESC",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_readOnlySelect_accepted",
+  "sql": "select d.state, d.deaths / p.population as rate from deaths d join pop p on d.state = p.state and d.year = p.year",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths",
+   "pop"
+  ]
+ },
+ {
+  "test": "test_guard_readOnlySelect_accepted",
+  "sql": "SELECT * FROM deaths JOIN pop USING (state, year)",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths",
+   "pop"
+  ]
+ },
+ {
+  "test": "test_guard_readOnlySelect_accepted",
+  "sql": "WITH c AS (SELECT state, deaths FROM deaths WHERE year = 2001) SELECT state, avg(deaths) FROM c GROUP BY ALL",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_readOnlySelect_accepted",
+  "sql": "SELECT state FROM deaths UNION ALL SELECT state FROM pop",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths",
+   "pop"
+  ]
+ },
+ {
+  "test": "test_guard_readOnlySelect_accepted",
+  "sql": "SELECT state FROM deaths INTERSECT SELECT state FROM pop",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths",
+   "pop"
+  ]
+ },
+ {
+  "test": "test_guard_readOnlySelect_accepted",
+  "sql": "SELECT state FROM deaths EXCEPT SELECT state FROM pop",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths",
+   "pop"
+  ]
+ },
+ {
+  "test": "test_guard_readOnlySelect_accepted",
+  "sql": "SELECT state, rank() OVER (PARTITION BY year ORDER BY deaths DESC) AS r FROM deaths QUALIFY r <= 3",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_readOnlySelect_accepted",
+  "sql": "SELECT state, lag(deaths) OVER w AS prev FROM deaths WINDOW w AS (PARTITION BY state ORDER BY year)",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_readOnlySelect_accepted",
+  "sql": "SELECT state, count(*) FILTER (WHERE deaths > 10) AS n, count(DISTINCT cause) FROM deaths GROUP BY 1 HAVING count(*) > 1",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_readOnlySelect_accepted",
+  "sql": "SELECT median(deaths), quantile_cont(deaths, 0.9), stddev(deaths), min(year), max(year) FROM deaths",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_readOnlySelect_accepted",
+  "sql": "SELECT year(make_date(year, 1, 1)), date_trunc('month', DATE '2020-05-03'), extract(year FROM DATE '2020-01-01') FROM deaths",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_readOnlySelect_accepted",
+  "sql": "SELECT CASE WHEN deaths > 5 THEN 'high' ELSE 'low' END AS band, coalesce(cause, '?') FROM deaths",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_readOnlySelect_accepted",
+  "sql": "SELECT CAST(year AS VARCHAR), year::DOUBLE, round(deaths / 3, 2), upper(state) || lower(cause) FROM deaths",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_readOnlySelect_accepted",
+  "sql": "SELECT a FROM (SELECT state AS a FROM deaths) AS s WHERE a LIKE 'S%'",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_readOnlySelect_accepted",
+  "sql": "SELECT state FROM deaths d WHERE EXISTS (SELECT 1 FROM pop p WHERE p.state = d.state)",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths",
+   "pop"
+  ]
+ },
+ {
+  "test": "test_guard_readOnlySelect_accepted",
+  "sql": "SELECT state, (SELECT max(population) FROM pop WHERE pop.state = deaths.state) FROM deaths",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths",
+   "pop"
+  ]
+ },
+ {
+  "test": "test_guard_readOnlySelect_accepted",
+  "sql": "SELECT d1.state FROM deaths d1 JOIN deaths d2 ON d1.state = d2.state",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_readOnlySelect_accepted",
+  "sql": "SELECT d.* FROM deaths AS d",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_readOnlySelect_accepted",
+  "sql": "SELECT * EXCLUDE (cause) FROM deaths",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_readOnlySelect_accepted",
+  "sql": "FROM deaths",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_readOnlySelect_accepted",
+  "sql": "SELECT 1 + 1 AS two",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": []
+ },
+ {
+  "test": "test_guard_readOnlySelect_accepted",
+  "sql": "SELECT \"State\", DEATHS FROM Deaths",
+  "accepted": true,
+  "code": null,
+  "limit": 5000,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_readOnlySelect_accepted",
+  "sql": "SELECT state FROM deaths LIMIT 10 OFFSET 5",
+  "accepted": true,
+  "code": null,
+  "limit": 10,
+  "tables": [
+   "deaths"
+  ]
+ },
+ {
+  "test": "test_guard_signedStar_refused",
+  "sql": "SELECT -*-6",
+  "accepted": false,
+  "code": "parse_error",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_signedStar_refused",
+  "sql": "SELECT -* - 6 FROM deaths",
+  "accepted": false,
+  "code": "parse_error",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_signedStar_refused",
+  "sql": "SELECT ~* FROM deaths",
+  "accepted": false,
+  "code": "parse_error",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_statementWordAsName_refused",
+  "sql": "SELECT 1 COPY",
+  "accepted": false,
+  "code": "forbidden_construct",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_statementWordAsName_refused",
+  "sql": "SELECT 1 AS drop",
+  "accepted": false,
+  "code": "forbidden_construct",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_statementWordAsName_refused",
+  "sql": "SELECT state AS attach FROM vax",
+  "accepted": false,
+  "code": "forbidden_construct",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_undeclaredJoin_refused",
+  "sql": "SELECT * FROM deaths JOIN vax USING (state)",
+  "accepted": false,
+  "code": "undeclared_join",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_undeclaredJoin_refused",
+  "sql": "SELECT * FROM deaths, vax",
+  "accepted": false,
+  "code": "undeclared_join",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_undeclaredJoin_refused",
+  "sql": "SELECT * FROM deaths CROSS JOIN vax",
+  "accepted": false,
+  "code": "undeclared_join",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_undeclaredJoin_refused",
+  "sql": "SELECT * FROM deaths POSITIONAL JOIN vax",
+  "accepted": false,
+  "code": "undeclared_join",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_undeclaredJoin_refused",
+  "sql": "SELECT * FROM pop NATURAL JOIN vax",
+  "accepted": false,
+  "code": "undeclared_join",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_undeclaredJoin_refused",
+  "sql": "WITH c AS (SELECT * FROM deaths) SELECT * FROM c JOIN vax ON c.state = vax.state",
+  "accepted": false,
+  "code": "undeclared_join",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_undeclaredJoin_refused",
+  "sql": "SELECT * FROM (SELECT * FROM deaths) d JOIN (SELECT * FROM vax) v ON d.state = v.state",
+  "accepted": false,
+  "code": "undeclared_join",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_undeclaredJoin_refused",
+  "sql": "SELECT state FROM deaths WHERE state IN (SELECT state FROM vax)",
+  "accepted": false,
+  "code": "undeclared_join",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_undeclaredJoin_refused",
+  "sql": "SELECT state FROM deaths d WHERE EXISTS (SELECT 1 FROM vax v WHERE v.state = d.state)",
+  "accepted": false,
+  "code": "undeclared_join",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_undeclaredJoin_refused",
+  "sql": "SELECT (SELECT max(rate) FROM vax) FROM deaths",
+  "accepted": false,
+  "code": "undeclared_join",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_undeclaredJoin_refused",
+  "sql": "SELECT * FROM deaths JOIN pop USING (state) JOIN vax USING (state)",
+  "accepted": false,
+  "code": "undeclared_join",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_undeclaredJoin_refused",
+  "sql": "SELECT * FROM (SELECT state FROM deaths UNION SELECT state FROM vax) u JOIN pop USING (state)",
+  "accepted": false,
+  "code": "undeclared_join",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_unknownTableOrColumn_refused",
+  "sql": "SELECT * FROM secrets",
+  "accepted": false,
+  "code": "unknown_table",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_unknownTableOrColumn_refused",
+  "sql": "SELECT * FROM '/etc/passwd'",
+  "accepted": false,
+  "code": "unknown_table",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_unknownTableOrColumn_refused",
+  "sql": "SELECT * FROM \"data.csv\"",
+  "accepted": false,
+  "code": "unknown_table",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_unknownTableOrColumn_refused",
+  "sql": "SELECT * FROM main.deaths",
+  "accepted": false,
+  "code": "unknown_table",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_unknownTableOrColumn_refused",
+  "sql": "SELECT * FROM memory.main.deaths",
+  "accepted": false,
+  "code": "unknown_table",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_unknownTableOrColumn_refused",
+  "sql": "SELECT * FROM information_schema.tables",
+  "accepted": false,
+  "code": "unknown_table",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_unknownTableOrColumn_refused",
+  "sql": "SELECT * FROM duckdb_tables",
+  "accepted": false,
+  "code": "unknown_table",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_unknownTableOrColumn_refused",
+  "sql": "WITH deaths AS (SELECT 1 AS x) SELECT * FROM deaths",
+  "accepted": false,
+  "code": "forbidden_construct",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_unknownTableOrColumn_refused",
+  "sql": "SELECT * FROM (WITH c AS (SELECT 1) SELECT * FROM c) s, c",
+  "accepted": false,
+  "code": "unknown_table",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_unknownTableOrColumn_refused",
+  "sql": "SELECT nope FROM deaths",
+  "accepted": false,
+  "code": "unknown_column",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_unknownTableOrColumn_refused",
+  "sql": "SELECT d.nope FROM deaths d",
+  "accepted": false,
+  "code": "unknown_column",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_unknownTableOrColumn_refused",
+  "sql": "SELECT x.state FROM deaths d",
+  "accepted": false,
+  "code": "unknown_column",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_unknownTableOrColumn_refused",
+  "sql": "SELECT state FROM deaths WHERE population > 1",
+  "accepted": false,
+  "code": "unknown_column",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_unknownTableOrColumn_refused",
+  "sql": "SELECT deaths.population FROM deaths JOIN pop USING (state)",
+  "accepted": false,
+  "code": "unknown_column",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_unknownTableOrColumn_refused",
+  "sql": "SELECT nope",
+  "accepted": false,
+  "code": "unknown_column",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_unknownTableOrColumn_refused",
+  "sql": "SELECT state FROM deaths WHERE state IN (SELECT nope FROM vax)",
+  "accepted": false,
+  "code": "unknown_column",
+  "limit": null,
+  "tables": []
+ },
+ {
+  "test": "test_guard_unknownTableOrColumn_refused",
+  "sql": "SELECT x.* FROM deaths d",
+  "accepted": false,
+  "code": "unknown_column",
+  "limit": null,
+  "tables": []
+ }
+]
