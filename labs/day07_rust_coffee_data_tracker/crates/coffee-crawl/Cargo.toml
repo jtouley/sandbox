@@ -11,7 +11,10 @@ serde = { workspace = true }
 serde_json = { workspace = true }
 chrono = { workspace = true }
 thiserror = { workspace = true }
-# HTTP/1.1 over rustls, blocking: no async runtime for a crawler that sends one request at a time per platform.
-ureq = { version = "2.12", default-features = false, features = ["tls", "native-certs"] }
+# HTTP/1.1 over rustls (ring), blocking: no async runtime for a crawler that sends one request at a time per
+# platform. ureq 3, not 2: ureq 2 sends an absolute-form request line inside a CONNECT tunnel, which one store's
+# rewrite rule turned into a broken redirect in the live check. Pinned: the resolver hook is ureq's unversioned API.
+ureq = { version = "=3.6.0", default-features = false, features = ["rustls-no-provider", "platform-verifier"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
 httpdate = "1"
 percent-encoding = "2"

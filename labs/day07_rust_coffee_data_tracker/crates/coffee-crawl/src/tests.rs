@@ -6,7 +6,7 @@ use coffee_core::models::Roaster;
 use serde_json::json;
 
 use crate::client::{FetchError, PoliteClient, USER_AGENT};
-use crate::mock::{Answer, MockStore};
+use crate::mock::{Answer, MockProxy, MockStore};
 use crate::netguard::NetPolicy;
 use crate::pace::{Pace, PlatformLimiter};
 use crate::{shopify, woocommerce};
@@ -263,4 +263,37 @@ fn woocommerce_flags_a_count_that_differs_from_x_wp_total() {
     let got = woocommerce::fetch(&mut c, &roaster(&s, "woocommerce"));
     assert_eq!(got.items.len(), 1);
     assert!(matches!(got.error, Some(FetchError::BadPayload(m)) if m.contains("X-WP-Total says 3")));
+}
+
+#[test]
+fn through_a_connect_proxy_the_request_line_is_origin_form() {
+    // The live check found a store whose rewrite rule broke on an absolute-form request line (`GET https://host/...`)
+    // sent inside a CONNECT tunnel, which ureq 2 does; the store must see `GET /path?query`.
+    let s = MockStore::start();
+    s.route("/products.json?limit=250&page=1", Answer::new(200, products(1..3)));
+    s.route("/products.json?limit=250&page=2", Answer::new(200, products(0..0)));
+    let proxy = MockProxy::start();
+    let mut c = PoliteClient::new(NetPolicy::loopback_via_proxy_for_tests(&proxy.url), 10)
+        .unwrap()
+        .with_test_pace(Pace::unchecked(Duration::ZERO));
+    let got = shopify::fetch(&mut c, &roaster(&s, "shopify"), &PlatformLimiter::for_tests());
+    assert!(got.error.is_none(), "{:?}", got.error);
+    assert_eq!(got.items.len(), 2);
+    assert!(
+        proxy.connects().iter().all(|l| l.starts_with(&format!("CONNECT {} ", s.netloc))),
+        "{:?}",
+        proxy.connects()
+    );
+    assert!(s.targets().iter().all(|t| t.starts_with('/')), "{:?}", s.targets());
+}
+
+#[test]
+#[ignore = "network: TLS through the session's HTTPS proxy to a public, non-store host"]
+fn tls_through_the_session_proxy() {
+    let proxy = std::env::var("HTTPS_PROXY").expect("HTTPS_PROXY");
+    let mut c = PoliteClient::new(NetPolicy::via_proxy(&proxy), 2).unwrap();
+    let _ = c.get("https://github.com/robots.txt", &[], None);
+    // Any HTTP status means the CONNECT tunnel and the TLS handshake (the proxy's CA, via the platform verifier)
+    // worked; what the host answers doesn't matter here.
+    assert!(c.log()[0].status.is_some(), "{:?}", c.log());
 }

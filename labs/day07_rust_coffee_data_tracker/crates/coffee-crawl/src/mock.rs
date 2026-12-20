@@ -96,3 +96,51 @@ impl MockStore {
         self.seen().into_iter().map(|s| s.target).collect()
     }
 }
+
+/// An HTTP CONNECT proxy on 127.0.0.1 that tunnels to the mock store and records each CONNECT target.
+pub struct MockProxy {
+    pub url: String,
+    connects: Arc<Mutex<Vec<String>>>,
+}
+
+impl MockProxy {
+    pub fn start() -> Self {
+        let listener = TcpListener::bind("127.0.0.1:0").expect("bind 127.0.0.1");
+        let url = format!("http://{}", listener.local_addr().expect("addr"));
+        let connects: Arc<Mutex<Vec<String>>> = Arc::default();
+        let seen = connects.clone();
+        std::thread::spawn(move || {
+            for client in listener.incoming() {
+                let Ok(mut client) = client else { continue };
+                let mut reader = BufReader::new(client.try_clone().expect("clone"));
+                let mut line = String::new();
+                if reader.read_line(&mut line).is_err() {
+                    continue;
+                }
+                loop {
+                    let mut h = String::new();
+                    if reader.read_line(&mut h).is_err() || h.trim().is_empty() {
+                        break;
+                    }
+                }
+                let target = line.split_whitespace().nth(1).unwrap_or("").to_string();
+                seen.lock().unwrap().push(line.trim().to_string());
+                let Ok(upstream) = std::net::TcpStream::connect(&target) else { continue };
+                let _ = client.write_all(b"HTTP/1.1 200 Connection established\r\n\r\n");
+                let (mut up_r, mut up_w) = (upstream.try_clone().expect("clone"), upstream);
+                let mut down_w = client;
+                std::thread::spawn(move || {
+                    let _ = std::io::copy(&mut reader, &mut up_w);
+                });
+                std::thread::spawn(move || {
+                    let _ = std::io::copy(&mut up_r, &mut down_w);
+                });
+            }
+        });
+        MockProxy { url, connects }
+    }
+
+    pub fn connects(&self) -> Vec<String> {
+        self.connects.lock().unwrap().clone()
+    }
+}

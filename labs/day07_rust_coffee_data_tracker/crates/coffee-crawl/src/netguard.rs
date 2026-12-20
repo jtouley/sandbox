@@ -2,7 +2,7 @@
 //! address it resolves to must be globally routable.
 
 use std::io;
-use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr, ToSocketAddrs};
+use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr};
 
 /// The host is an address, not a name: a dotted or IPv6 address, or any all-numeric form a resolver would read as
 /// one (`10.1`, `0x7f.1`, `2130706433`): no top-level domain is numeric or starts with 0x.
@@ -122,6 +122,11 @@ impl NetPolicy {
         NetPolicy { proxy: None, loopback: true }
     }
 
+    #[cfg(test)]
+    pub(crate) fn loopback_via_proxy_for_tests(proxy: &str) -> Self {
+        NetPolicy { proxy: Some(proxy.to_string()), loopback: true }
+    }
+
     pub fn proxy(&self) -> Option<&str> {
         self.proxy.as_deref()
     }
@@ -146,20 +151,37 @@ impl NetPolicy {
     }
 }
 
-/// The resolver every connection goes through: every address a name resolves to must be allowed, or none is used.
+/// The resolver every connection goes through: every address a name resolves to must be allowed, or none is used,
+/// and the connection goes to exactly the addresses vetted here. Through a CONNECT proxy only the proxy's own name
+/// is resolved here (the proxy resolves the store's).
+#[derive(Debug)]
 pub struct GuardedResolver {
-    pub(crate) policy: NetPolicy,
+    policy: NetPolicy,
+    inner: ureq::unversioned::resolver::DefaultResolver,
 }
 
-impl ureq::Resolver for GuardedResolver {
-    fn resolve(&self, netloc: &str) -> io::Result<Vec<SocketAddr>> {
-        let addrs: Vec<SocketAddr> = netloc.to_socket_addrs()?.collect();
-        if self.policy.proxy_netloc().as_deref() == Some(netloc) {
+impl GuardedResolver {
+    pub(crate) fn new(policy: NetPolicy) -> Self {
+        GuardedResolver { policy, inner: Default::default() }
+    }
+}
+
+impl ureq::unversioned::resolver::Resolver for GuardedResolver {
+    fn resolve(
+        &self,
+        uri: &ureq::http::Uri,
+        config: &ureq::config::Config,
+        timeout: ureq::unversioned::transport::NextTimeout,
+    ) -> Result<ureq::unversioned::resolver::ResolvedSocketAddrs, ureq::Error> {
+        let addrs = self.inner.resolve(uri, config, timeout)?;
+        let netloc = uri.authority().map(|a| a.as_str().to_string());
+        if netloc.is_some() && netloc == self.policy.proxy_netloc() {
             return Ok(addrs);
         }
         let ok = |a: &SocketAddr| address_allowed(a.ip()) || (self.policy.loopback && a.ip().is_loopback());
         if addrs.is_empty() || !addrs.iter().all(ok) {
-            return Err(io::Error::new(io::ErrorKind::PermissionDenied, "refused: not a globally routable address"));
+            let refused = io::Error::new(io::ErrorKind::PermissionDenied, "refused: not a globally routable address");
+            return Err(ureq::Error::Io(refused));
         }
         Ok(addrs)
     }

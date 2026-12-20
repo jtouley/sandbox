@@ -139,19 +139,34 @@ fn split_url(url: &str) -> Option<(&str, &str, &str)> {
 impl PoliteClient {
     /// A client for `policy`, at most `max_requests` requests in all (robots.txt included).
     pub fn new(policy: NetPolicy, max_requests: usize) -> Result<Self, FetchError> {
-        let mut b = ureq::AgentBuilder::new()
-            .redirects(0)
-            .timeout_connect(Duration::from_secs(10))
-            .timeout_read(Duration::from_secs(15))
-            .timeout(Duration::from_secs(120))
+        let proxy = match policy.proxy() {
+            Some(p) => Some(ureq::Proxy::new(p).map_err(|e| FetchError::Address(format!("proxy {p}: {e}")))?),
+            None => None, // explicitly none: ureq would otherwise read a proxy from the environment
+        };
+        // ring, not aws-lc-rs: no C toolchain in the build. rustls marks ring's provider deprecated because it has
+        // no post-quantum key exchange; for a dev crawler reading public catalogs that is an accepted gap.
+        #[allow(deprecated)]
+        let tls = ureq::tls::TlsConfig::builder()
+            .root_certs(ureq::tls::RootCerts::PlatformVerifier)
+            .unversioned_rustls_crypto_provider(Arc::new(rustls::crypto::ring::default_provider()))
+            .build();
+        let config = ureq::Agent::config_builder()
+            .max_redirects(0)
+            .http_status_as_error(false)
+            .timeout_connect(Some(Duration::from_secs(10)))
+            .timeout_recv_body(Some(Duration::from_secs(15)))
+            .timeout_global(Some(Duration::from_secs(120)))
             .user_agent(USER_AGENT)
-            .resolver(GuardedResolver { policy: policy.clone() });
-        if let Some(p) = policy.proxy() {
-            let proxy = ureq::Proxy::new(p).map_err(|e| FetchError::Address(format!("proxy {p}: {e}")))?;
-            b = b.proxy(proxy);
-        }
+            .proxy(proxy)
+            .tls_config(tls)
+            .build();
+        let agent = ureq::Agent::with_parts(
+            config,
+            ureq::unversioned::transport::DefaultConnector::default(),
+            GuardedResolver::new(policy.clone()),
+        );
         Ok(PoliteClient {
-            agent: b.build(),
+            agent,
             policy,
             base_pace: Pace::default(),
             hosts: HashMap::new(),
@@ -245,15 +260,12 @@ impl PoliteClient {
         self.sent += 1;
         let started = Instant::now();
         let at = chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Millis, true);
-        let mut req = self.agent.get(url).set("Accept", ACCEPT);
+        let mut req = self.agent.get(url).header("Accept", ACCEPT);
         for (k, v) in extra {
             assert!(!k.eq_ignore_ascii_case("user-agent"), "the user agent is fixed");
-            req = req.set(k, v);
+            req = req.header(*k, *v);
         }
-        let result = match req.call() {
-            Ok(r) | Err(ureq::Error::Status(_, r)) => Ok(r),
-            Err(ureq::Error::Transport(t)) => Err(t.to_string()),
-        };
+        let result = req.call().map_err(|e| e.to_string());
         self.hosts.get_mut(&netloc).expect("host state").last = Some(Instant::now());
         let r = match result {
             Ok(r) => r,
@@ -264,15 +276,15 @@ impl PoliteClient {
                 return Err(FetchError::Transport { url: url.into(), detail });
             }
         };
-        let status = r.status();
+        let status = r.status().as_u16();
         let headers: Vec<(String, String)> = r
-            .headers_names()
-            .into_iter()
-            .flat_map(|n| r.all(&n).into_iter().map(|v| (n.clone(), v.to_string())).collect::<Vec<_>>())
+            .headers()
+            .iter()
+            .map(|(k, v)| (k.as_str().to_string(), String::from_utf8_lossy(v.as_bytes()).into_owned()))
             .collect();
         let limit = if robots { ROBOTS_BODY_MAX_BYTES } else { self.max_response };
         let mut body = Vec::new();
-        let read = r.into_reader().take(limit as u64 + 1).read_to_end(&mut body);
+        let read = r.into_body().into_reader().take(limit as u64 + 1).read_to_end(&mut body);
         let ms = started.elapsed().as_millis() as u64;
         let resp = Response { url: url.into(), status, headers, body };
         let outcome = match (&read, resp.body.len() > limit) {

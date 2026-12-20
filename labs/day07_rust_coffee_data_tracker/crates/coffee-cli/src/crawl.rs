@@ -82,11 +82,26 @@ pub fn eligible(roasters_csv: &Path, shared_hosts_csv: Option<&Path>) -> Result<
     Ok(out)
 }
 
-/// A deterministic choice: the roasters whose salted hash of their id sorts first.
+/// A deterministic choice: in the order of a salted hash of their ids, taking each platform in turn, so a small pass
+/// covers both adapters.
 pub fn choose(mut roasters: Vec<Roaster>, count: usize, salt: &str) -> Vec<Roaster> {
     roasters.sort_by_cached_key(|r| hex::encode(Sha256::digest(format!("{salt}:{}", r.roaster_id))));
-    roasters.truncate(count);
-    roasters
+    let mut by_platform: Vec<std::collections::VecDeque<Roaster>> = vec![];
+    for r in roasters {
+        match by_platform.iter_mut().find(|q| q[0].platform == r.platform) {
+            Some(q) => q.push_back(r),
+            None => by_platform.push(std::collections::VecDeque::from([r])),
+        }
+    }
+    let mut out = vec![];
+    while out.len() < count && by_platform.iter().any(|q| !q.is_empty()) {
+        for q in by_platform.iter_mut() {
+            if out.len() < count {
+                out.extend(q.pop_front());
+            }
+        }
+    }
+    out
 }
 
 /// A product id and its sizes: (variant id, price, currency).
@@ -202,7 +217,9 @@ mod tests {
         let ok = eligible(&csv, Some(&shared)).unwrap();
         let ids: Vec<_> = ok.iter().map(|r| r.roaster_id.as_str()).collect();
         assert_eq!(ids, vec!["a.example", "e.example"]);
-        assert_eq!(choose(ok.clone(), 1, "s"), choose(ok, 1, "s"));
+        assert_eq!(choose(ok.clone(), 1, "s"), choose(ok.clone(), 1, "s"));
+        let both: Vec<_> = choose(ok, 2, "s").into_iter().map(|r| r.platform).collect();
+        assert!(both.contains(&"shopify".to_string()) && both.contains(&"woocommerce".to_string()));
         std::fs::remove_dir_all(&dir).unwrap();
     }
 }
