@@ -1,0 +1,121 @@
+[
+ {
+  "id": 201,
+  "name": "Guatemala Huehuetenango",
+  "slug": "guatemala-huehuetenango",
+  "permalink": "https://hillside-roasters.example/product/201/",
+  "type": "variable",
+  "is_in_stock": true,
+  "tags": [],
+  "categories": [
+   {
+    "name": "Coffee"
+   }
+  ],
+  "short_description": "",
+  "description": "<p>Washed Bourbon from Huehuetenango, 1700 masl. Chocolate, orange.</p>",
+  "images": [
+   {
+    "src": "https://cdn.example/w201.jpg"
+   }
+  ],
+  "prices": {
+   "price": "1800",
+   "currency_minor_unit": 2,
+   "currency_code": "USD",
+   "price_range": {
+    "min_amount": "1800",
+    "max_amount": "1800"
+   }
+  },
+  "attributes": [
+   {
+    "name": "Size",
+    "terms": [
+     {
+      "slug": "12-oz",
+      "name": "12 oz"
+     },
+     {
+      "slug": "2-lb",
+      "name": "2 lb"
+     }
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "id": 2010,
+    "attributes": [
+     {
+      "name": "size",
+      "value": "12-oz"
+     }
+    ]
+   },
+   {
+    "id": 2011,
+    "attributes": [
+     {
+      "name": "size",
+      "value": "2-lb"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": 202,
+  "name": "Sumatra Dark Roast",
+  "slug": "sumatra-dark-roast",
+  "permalink": "https://hillside-roasters.example/product/202/",
+  "type": "simple",
+  "is_in_stock": true,
+  "tags": [],
+  "categories": [
+   {
+    "name": "Coffee"
+   }
+  ],
+  "short_description": "",
+  "description": "<p>Dark roast. Wet-hulled. Earthy, cedar.</p>",
+  "images": [
+   {
+    "src": "https://cdn.example/w202.jpg"
+   }
+  ],
+  "prices": {
+   "price": "1650",
+   "currency_minor_unit": 2,
+   "currency_code": "USD",
+   "price_range": null
+  }
+ },
+ {
+  "id": 203,
+  "name": "Pour Over Kettle",
+  "slug": "pour-over-kettle",
+  "permalink": "https://hillside-roasters.example/product/203/",
+  "type": "simple",
+  "is_in_stock": true,
+  "tags": [],
+  "categories": [
+   {
+    "name": "Equipment"
+   }
+  ],
+  "short_description": "",
+  "description": "<p>Gooseneck kettle.</p>",
+  "images": [
+   {
+    "src": "https://cdn.example/w203.jpg"
+   }
+  ],
+  "prices": {
+   "price": "4500",
+   "currency_minor_unit": 2,
+   "currency_code": "USD",
+   "price_range": null
+  }
+ }
+]

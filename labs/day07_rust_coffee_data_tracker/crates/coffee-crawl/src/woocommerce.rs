@@ -319,6 +319,26 @@ fn variation_prices(
     Ok(())
 }
 
+/// A product whose sizes all cost the same: the listing's one price for every size.
+fn listing_prices(raw: &[Value], info: &mut VariationInfo) {
+    for p in raw {
+        if !needs_variation_prices(p) {
+            let pr = price(p.get("prices")).ok().flatten();
+            for vid in variation_ids(p) {
+                info.prices.insert(vid, pr);
+            }
+        }
+    }
+}
+
+/// A stored listing (one page or several, as fetched) read without the network: sizes whose prices differ stay
+/// unpriced, since their prices come from requests this can't make.
+pub fn parse_listing(raw: &[Value], roaster: &Roaster) -> Result<Vec<CatalogItem>, FetchError> {
+    let mut info = VariationInfo::default();
+    listing_prices(raw, &mut info);
+    raw.iter().filter(|p| p.is_object()).map(|p| parse_product(p, roaster, &info)).collect()
+}
+
 pub fn fetch(client: &mut PoliteClient, roaster: &Roaster) -> Fetched {
     let mut out = Fetched::default();
     let base = format!("{}/wp-json/wc/store/v1/products", client.base_url(&roaster.host));
@@ -341,14 +361,7 @@ pub fn fetch(client: &mut PoliteClient, roaster: &Roaster) -> Fetched {
             None
         }
     };
-    for p in &raw {
-        if !needs_variation_prices(p) {
-            let pr = price(p.get("prices")).ok().flatten();
-            for vid in variation_ids(p) {
-                info.prices.insert(vid, pr);
-            }
-        }
-    }
+    listing_prices(&raw, &mut info);
     if out.error.is_none() {
         let needs: Vec<&Value> = raw.iter().filter(|p| needs_variation_prices(p)).collect();
         if let Err(e) = variation_prices(client, &base, &needs, &mut info) {

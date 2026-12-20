@@ -1,0 +1,18 @@
+[package]
+name = "coffee-lake"
+version = "0.1.0"
+edition = "2021"
+description = "An append-only local Parquet lake with the original's partition layout"
+publish = false
+
+[dependencies]
+coffee-core = { path = "../coffee-core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+thiserror = { workspace = true }
+# Parquet through Arrow, zstd only: no async, no object store, no other codecs.
+parquet = { version = "60", default-features = false, features = ["arrow", "zstd"] }
+arrow-array = "60"
+arrow-schema = "60"
+arrow-json = "60"
