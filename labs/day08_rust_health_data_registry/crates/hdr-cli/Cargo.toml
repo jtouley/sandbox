@@ -1,0 +1,21 @@
+[package]
+name = "hdr-cli"
+description = "The command line: validate, guard-sql, series, rate, refresh-from-fixture, refresh, and the parity drivers"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "hdr"
+path = "src/main.rs"
+bench = false
+
+[dependencies]
+clap = { workspace = true }
+serde_json = { workspace = true }
+hdr-registry = { path = "../hdr-registry" }
+hdr-sqlguard = { path = "../hdr-sqlguard" }
+hdr-stats = { path = "../hdr-stats" }
+hdr-store = { path = "../hdr-store", features = ["live"] }
+hdr-query = { path = "../hdr-query" }

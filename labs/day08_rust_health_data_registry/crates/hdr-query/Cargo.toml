@@ -1,0 +1,22 @@
+[package]
+name = "hdr-query"
+description = "The read path over Parquet snapshots: get_series, get_rate, provenance and a guarded SQL subset"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+bench = false
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+sqlparser = { workspace = true }
+arrow-array = { workspace = true }
+arrow-schema = { workspace = true }
+parquet = { workspace = true }
+hdr-registry = { path = "../hdr-registry" }
+hdr-store = { path = "../hdr-store" }
+hdr-sqlguard = { path = "../hdr-sqlguard" }
+hdr-stats = { path = "../hdr-stats" }

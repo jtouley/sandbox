@@ -1,0 +1,28 @@
+[package]
+name = "hdr-store"
+description = "The local lake (raw objects, snapshots, manifests, LATEST, fetch log), the fetch guard and the Socrata adapter"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+bench = false
+
+[features]
+# The HTTPS getter (ureq + rustls). Off by default: the offline tests need none of it.
+live = ["dep:ureq"]
+
+[dev-dependencies]
+proptest = { workspace = true }
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_yaml = { workspace = true }
+sha2 = { workspace = true }
+arrow-array = { workspace = true }
+arrow-schema = { workspace = true }
+parquet = { workspace = true }
+hdr-registry = { path = "../hdr-registry" }
+ureq = { version = "2", optional = true, default-features = false, features = ["tls", "native-certs", "gzip"] }
